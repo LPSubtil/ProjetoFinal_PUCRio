@@ -7,7 +7,7 @@
 
 Trabalho apresentado ao curso [VC MASTER](https://ica.puc-rio.ai/vc-master) como pré-requisito para conclusão de curso e obtenção de crédito na disciplina "Projetos de Sistemas Inteligentes de Apoio à Decisão".
 
-- [Link para o código](https://github.com/link_do_repositorio) <!-- atualizar com o link definitivo do repositório -->
+- [Link para o código]([https://github.com/link_do_repositorio](https://github.com/LPSubtil/ProjetoFinal_PUCRio.git) 
 
 - Dataset: [Intel Image Classification](https://www.kaggle.com/datasets/puneet6060/intel-image-classification) (6 classes: buildings, forest, glacier, mountain, sea, street)
 
