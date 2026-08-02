@@ -118,11 +118,10 @@ Vale notar que o Silhouette Score não segue o mesmo ranking: o K-means obteve o
 
 Uma visualização comparativa entre a projeção espacial das classes reais e a dos clusters encontrados pelo GMM permite observar que grande parte das divergências concentra-se justamente na fronteira entre as categorias mais próximas semanticamente (glacier/mountain e buildings/street) — nas regiões onde as classes reais também aparecem mais próximas espacialmente entre si.
 
-![Comparação lado a lado: classes reais vs. clusters encontrados pelo GMM](comparacao_classe_real_vs_cluster_gmm.png)
 
 **3.4. Detecção de anomalias**
 
-Das 3000 imagens analisadas, 150 (5%) foram identificadas como outliers via log-verossimilhança do GMM. A distribuição por categoria real revelou forte concentração em `buildings` (46) e `street` (38) — juntas, 56% dos outliers — reforçando o padrão de sobreposição semântica entre essas classes. A projeção dos outliers sobre o mapa UMAP confirma essa concentração visualmente: o cluster `buildings`/`street` reúne visivelmente mais marcações do que os demais, enquanto o cluster `forest` — o mais isolado e homogêneo em todas as análises anteriores — apresenta pouquíssimos outliers.
+Das 3000 imagens analisadas, 150 (5%) foram identificadas como outliers via log-verossimilhança do GMM. A distribuição por categoria real revelou forte concentração em `buildings` (45) e `street` (36) — juntas, 81 imagens, correspondendo a 54% dos outliers — reforçando o padrão de sobreposição semântica entre essas classes. A projeção dos outliers sobre o mapa UMAP confirma essa concentração visualmente: o cluster `buildings`/`street` reúne visivelmente mais marcações do que os demais, enquanto o cluster `forest` — o mais isolado e homogêneo em todas as análises anteriores — apresenta pouquíssimos outliers (9, o menor entre as 6 categorias).
 
 Vale notar que os outliers não se concentram exclusivamente nas fronteiras visuais entre clusters vizinhos, aparecendo também dispersos no interior de regiões aparentemente densas — o que é esperado, já que a detecção foi realizada no espaço de 50 dimensões do PCA, enquanto o UMAP é apenas uma projeção bidimensional ilustrativa, que preserva relações de vizinhança local mas não necessariamente a densidade real do espaço original.
 
@@ -138,4 +137,14 @@ Esse resultado demonstra a aplicabilidade do pipeline a um cenário de uso real,
 
 ### 4. Conclusões
 
-Os resultados deste trabalho indicam que a escolha do extrator de *features* tem impacto real, porém mais modesto do que hipóteses iniciais sugerem, sobre a qualidade de agrupamentos não supervisionados de imagens de cena: diferenças entre paradigmas de pré-treino (supervisionado, contrastivo texto-imagem, self-supervised) manifestam-se principalmente na resolução de categorias visualmente ambíguas, não na separação de categorias já amplamente distintas. O algoritmo de clusterização e o pré-processamento dos embeddings mostraram-se fatores igualmente relevantes para a qualidade final dos agrupamentos — reforçando que a escolha do extrator não deve ser analisada isoladamente do restante do pipeline. A comparação entre algoritmos evidenciou ainda que métricas externas (baseadas em rótulos reais) e métricas internas (geométricas) podem divergir entre si:
+Os resultados deste trabalho indicam que a escolha do extrator de *features* tem impacto real, porém mais modesto do que hipóteses iniciais sugerem, sobre a qualidade de agrupamentos não supervisionados de imagens de cena: diferenças entre paradigmas de pré-treino (supervisionado, contrastivo texto-imagem, self-supervised) manifestam-se principalmente na resolução de categorias visualmente ambíguas, não na separação de categorias já amplamente distintas. O algoritmo de clusterização e o pré-processamento dos embeddings mostraram-se fatores igualmente relevantes para a qualidade final dos agrupamentos — reforçando que a escolha do extrator não deve ser analisada isoladamente do restante do pipeline. A comparação entre algoritmos evidenciou ainda que métricas externas (baseadas em rótulos reais) e métricas internas (geométricas) podem divergir entre si: o GMM superou os demais algoritmos em concordância com a categorização humana, mas não na métrica de compacidade geométrica, o que ilustra a importância de não avaliar a qualidade de um agrupamento não supervisionado a partir de uma única métrica isolada.
+
+A etapa de detecção de anomalias evidenciou uma aplicação prática direta do método para auditoria de qualidade de rótulos em datasets supostamente confiáveis. A aplicação a dados pessoais sem rótulo, por sua vez, demonstrou a validade do pipeline completo em um cenário de uso real, sem qualquer forma de supervisão disponível — revelando, inclusive, que os agrupamentos encontrados podem capturar tanto conteúdo semântico quanto padrões de composição fotográfica, uma distinção que não teria como ser antecipada sem a etapa de inspeção visual dos resultados.
+
+De forma geral, o projeto reforça que a avaliação de pipelines de aprendizado não supervisionado se beneficia da combinação entre métricas quantitativas, visualizações comparativas e inspeção qualitativa dos resultados — nenhuma dessas abordagens, isoladamente, seria suficiente para explicar integralmente o comportamento observado em cada etapa.
+
+---
+
+Pontifícia Universidade Católica do Rio de Janeiro
+
+Curso de Pós Graduação *Visão Computacional Master*
