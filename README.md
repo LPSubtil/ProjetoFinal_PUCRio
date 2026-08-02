@@ -92,6 +92,7 @@ O número de clusters (K) foi definido através do Elbow Method, aplicado da mes
 As quatro macro-categorias visualmente mais distintas do dataset (vegetação, cenário urbano, paisagens de água/gelo, floresta isoladamente) foram recuperadas de forma consistente por praticamente todos os extratores testados, sugerindo que essa separação de alto nível independe fortemente do paradigma de pré-treino. As diferenças entre modelos concentraram-se principalmente na qualidade da separação dentro do subgrupo mais ambíguo (glacier/mountain/sea) e na fusão indevida de categorias no caso do DINOv2 (buildings/street/sea), onde o CLIP apresentou uma vantagem discreta, porém consistente, nas métricas de completude e homogeneidade.
 
 Vale notar que, considerando o ARI — a métrica mais rigorosa por penalizar concordâncias esperadas ao acaso —, o ResNet18 apresentou o maior valor entre os quatro extratores (0.723), à frente inclusive do CLIP (0.708). A vantagem do CLIP concentra-se especificamente nas métricas de pureza interna dos clusters (Homogeneidade, Completude), sugerindo que, embora ambos os extratores recuperem uma estrutura de agrupamento geral similar, os clusters do CLIP tendem a ser internamente mais consistentes.
+![Comparação entre extratores de features](figuras/3.1_comparacao_4modelos_umap.png)
 
 **3.2. Efeito da normalização L2**
 
@@ -118,10 +119,13 @@ Vale notar que o Silhouette Score não segue o mesmo ranking: o K-means obteve o
 
 Uma visualização comparativa entre a projeção espacial das classes reais e a dos clusters encontrados pelo GMM permite observar que grande parte das divergências concentra-se justamente na fronteira entre as categorias mais próximas semanticamente (glacier/mountain e buildings/street) — nas regiões onde as classes reais também aparecem mais próximas espacialmente entre si.
 
+![Classes reais vs. clusters GMM](figuras/3.3_classes_reais_vs_clusters_gmm.png)
 
 **3.4. Detecção de anomalias**
 
 Das 3000 imagens analisadas, 150 (5%) foram identificadas como outliers via log-verossimilhança do GMM. A distribuição por categoria real revelou forte concentração em `buildings` (45) e `street` (36) — juntas, 81 imagens, correspondendo a 54% dos outliers — reforçando o padrão de sobreposição semântica entre essas classes. A projeção dos outliers sobre o mapa UMAP confirma essa concentração visualmente: o cluster `buildings`/`street` reúne visivelmente mais marcações do que os demais, enquanto o cluster `forest` — o mais isolado e homogêneo em todas as análises anteriores — apresenta pouquíssimos outliers (9, o menor entre as 6 categorias).
+
+![Outliers sobre o UMAP](figuras/3.4_outliers_sobre_umap.png)
 
 Vale notar que os outliers não se concentram exclusivamente nas fronteiras visuais entre clusters vizinhos, aparecendo também dispersos no interior de regiões aparentemente densas — o que é esperado, já que a detecção foi realizada no espaço de 50 dimensões do PCA, enquanto o UMAP é apenas uma projeção bidimensional ilustrativa, que preserva relações de vizinhança local mas não necessariamente a densidade real do espaço original.
 
@@ -130,6 +134,8 @@ A inspeção visual das imagens mais atípicas revelou majoritariamente cenas h�
 **3.5. Aplicação a dados sem rótulo (fotos pessoais)**
 
 O pipeline aplicado a um conjunto de 133 fotografias pessoais, sem categoria pré-definida, identificou 6 clusters via K-means (K=6, definido pelo Elbow Method). A inspeção visual das grades de imagens por cluster revelou grupos tematicamente coerentes e interpretáveis: cenas de praia/litoral (16 fotos), vegetação registrada em close-up — musgos, líquens e texturas macro (17 fotos), cachoeiras e trilhas em mata fechada (27 fotos), cenário urbano/trânsito (16 fotos), paisagens rurais/cerrado com vistas panorâmicas abertas (38 fotos) e flores/plantas de jardim (19 fotos).
+
+![Clusterização das fotos pessoais](figuras/3.5_clusters_fotos_pessoais.png)
 
 Dois aspectos chamam atenção nessa segmentação. Primeiro, a distinção entre os clusters de vegetação (praia/litoral à parte) não corresponde a uma categorização humana óbvia à primeira vista, mas reflete uma diferenciação consistente de escala e contexto de enquadramento: registros em macro/close-up, cenas de trilha/cachoeira em plano mais aberto e flores de jardim isoladas formam grupos visualmente distintos entre si, ainda que todos retratem elementos naturais. Segundo, o cluster de paisagens rurais/cerrado — o maior entre os seis — concentra imagens com composição semelhante (céu ocupando grande parte do enquadramento, horizonte baixo, vegetação de cerrado), sugerindo que o algoritmo capturou um padrão de composição fotográfica recorrente, e não apenas o conteúdo semântico da cena.
 
