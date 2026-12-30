@@ -1,6 +1,6 @@
 # Clusterização de Imagens com Comparação de Extratores de Features
 
-#### Aluna: Letícia Paredes Subtil(https://github.com/LPSubtil)
+#### Aluna:[Letícia Paredes Subtil](https://github.com/LPSubtil)
 #### Orientadora: Manoela Kohler
 
 ---
