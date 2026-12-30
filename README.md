@@ -76,7 +76,7 @@ Como forma de validar o pipeline em um cenário de uso real — no qual não exi
 
 Diferente do dataset Intel, aqui não existe um "gabarito" para calcular métricas como ARI ou NMI — a avaliação passa a ser necessariamente qualitativa, por inspeção visual dos agrupamentos encontrados. Alguns parâmetros do pipeline foram recalibrados em função do volume bem menor de dados (133 imagens, contra 3000 do dataset original): o número de componentes do PCA foi reduzido de 50 para 40, e o parâmetro de vizinhança do UMAP (`n_neighbors`) foi mantido no padrão de 15, adequado a esse volume — ajustes necessários para evitar que a redução de dimensionalidade "decorasse" ruído específico dessa amostra pequena, ao invés de capturar estrutura real.
 
-O número de clusters (K) foi definido através do Elbow Method, aplicado da mesma forma que no dataset original: observando o ponto de inflexão na curva de WCSS (soma das distâncias quadráticas dentro de cada cluster) em função de K. O ponto de inflexão identificado sugeriu K=6, valor adotado para a clusterização final via K-means. Os clusters resultantes foram inspecionados visualmente, através de grades de miniaturas das fotografias agrupadas por cluster, permitindo avaliar se os grupos formados correspondem a temas visuais coerentes e interpretáveis por um observador humano — sem que esse critério de coerência tenha sido, em nenhum momento, fornecido ao algoritmo.
+O número de clusters (K) foi definido através do Elbow Method, aplicado da mesma forma que no dataset original: observando o ponto de inflexão na curva de WCSS (soma das distâncias quadráticas dentro de cada cluster) em função de K. O ponto de inflexão apareceu em torno de K=5. Adotou-se K=6 na clusterização final via K-means, por causa da diversidade temática esperada nas fotos. Os clusters resultantes foram inspecionados visualmente, através de grades de miniaturas das fotografias agrupadas por cluster, permitindo avaliar se os grupos formados correspondem a temas visuais coerentes e interpretáveis por um observador humano — sem que esse critério de coerência tenha sido, em nenhum momento, fornecido ao algoritmo.
 
 ### 3. Resultados
 
@@ -133,7 +133,7 @@ A inspeção visual das imagens mais atípicas revelou majoritariamente cenas h�
 
 **3.5. Aplicação a dados sem rótulo (fotos pessoais)**
 
-O pipeline aplicado a um conjunto de 133 fotografias pessoais, sem categoria pré-definida, identificou 6 clusters via K-means (K=6, definido pelo Elbow Method). A inspeção visual das grades de imagens por cluster revelou grupos tematicamente coerentes e interpretáveis: cenas de praia/litoral (16 fotos), vegetação registrada em close-up — musgos, líquens e texturas macro (17 fotos), cachoeiras e trilhas em mata fechada (27 fotos), cenário urbano/trânsito (16 fotos), paisagens rurais/cerrado com vistas panorâmicas abertas (38 fotos) e flores/plantas de jardim (19 fotos).
+O pipeline aplicado a um conjunto de 133 fotografias pessoais, sem categoria pré-definida, identificou 6 clusters via K-means (K=6,  escolhido com apoio do Elbow Method). A inspeção visual das grades de imagens por cluster revelou grupos tematicamente coerentes e interpretáveis: cenas de praia/litoral (16 fotos), vegetação registrada em close-up — musgos, líquens e texturas macro (17 fotos), cachoeiras e trilhas em mata fechada (27 fotos), cenário urbano/trânsito (16 fotos), paisagens rurais/cerrado com vistas panorâmicas abertas (38 fotos) e flores/plantas de jardim (19 fotos).
 
 ![Clusterização das fotos pessoais](figuras/3.5_clusters_fotos_pessoais.png)
 
